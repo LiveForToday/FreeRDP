@@ -1545,7 +1545,7 @@ static BOOL rfx_message_clear(RFX_CONTEXT* WINPR_RESTRICT context,
 
 			if (tile->YCbCrData)
 			{
-				BufferPool_Return(context->priv->BufferPool, tile->YCbCrData);
+				winpr_aligned_free(tile->YCbCrData);
 				tile->YCbCrData = nullptr;
 			}
 
@@ -1930,8 +1930,8 @@ RFX_MESSAGE* rfx_encode_message(RFX_CONTEXT* WINPR_RESTRICT context,
 						tile->quantIdxCr = context->quantIdxCr;
 						tile->YLen = tile->CbLen = tile->CrLen = 0;
 
-						if (!(tile->YCbCrData =
-						          (BYTE*)BufferPool_Take(context->priv->BufferPool, -1)))
+						if (!(tile->YCbCrData = (BYTE*)winpr_aligned_malloc(
+						          RFX_ENCODE_BUFFER_SIZE, RFX_ENCODE_BUFFER_ALIGNMENT)))
 							goto skip_encoding_loop;
 
 						tile->YData = &(tile->YCbCrData[((8192 + 32) * 0) + 16]);

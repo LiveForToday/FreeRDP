@@ -23,6 +23,10 @@
 #include <freerdp/codec/rfx.h>
 #include <freerdp/api.h>
 
+/* Same size and alignment as the buffers in RFX_CONTEXT_PRIV::BufferPool */
+#define RFX_ENCODE_BUFFER_SIZE ((8192ULL + 32ULL) * 3ULL)
+#define RFX_ENCODE_BUFFER_ALIGNMENT 16
+
 WINPR_ATTR_NODISCARD
 FREERDP_LOCAL BOOL rfx_encode_rgb(RFX_CONTEXT* WINPR_RESTRICT context,
                                   RFX_TILE* WINPR_RESTRICT tile);
